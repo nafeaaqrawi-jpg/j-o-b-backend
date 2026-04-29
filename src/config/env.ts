@@ -15,6 +15,21 @@ const envSchema = z.object({
   SMTP_USER: z.string().min(1, 'SMTP_USER is required'),
   SMTP_PASS: z.string().min(1, 'SMTP_PASS is required'),
   EMAIL_FROM: z.string().default('J-O-B <no-reply@joinj-o-b.com>'),
+  // Groq (free AI) — optional; career-ops endpoints will 501 if missing
+  GROQ_API_KEY: z.string().default(''),
+  // OpenAI fallback — not used by default
+  OPENAI_API_KEY: z.string().default(''),
+  // Google OAuth — optional; coffee chat calendar integration requires these
+  GOOGLE_CLIENT_ID: z.string().default(''),
+  GOOGLE_CLIENT_SECRET: z.string().default(''),
+  GOOGLE_REDIRECT_URI: z
+    .string()
+    .default('http://localhost:3001/api/coffee-chats/auth/google/callback'),
+  GOOGLE_REFRESH_TOKEN: z.string().default(''),
+  // Cloudinary — optional; resume generation requires these
+  CLOUDINARY_CLOUD_NAME: z.string().default(''),
+  CLOUDINARY_API_KEY: z.string().default(''),
+  CLOUDINARY_API_SECRET: z.string().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);
